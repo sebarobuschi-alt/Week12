@@ -37,7 +37,7 @@ class Controller:
             self._view.alert("Devi inserire un id valido!!!")
             return
 
-        nodo_sorgente = self._model._dizionario_autori[19781]
+        nodo_sorgente = self._model._dizionario_autori[id_autore]
 
         # Usando la funzione del model che si appoggia a NetworkX
         albero = self._model.calcolaComponenteConnessa(nodo_sorgente)
@@ -53,6 +53,11 @@ class Controller:
         for autore in lista:
             self._view._lst_result.controls.append(ft.Text(f"{autore}"))
 
+        if len(lista) >= 2:
+            self._view._dd_lun.disabled = True
+            self._view._dd_lun.options = [ft.dropdown.Option(str(i)) for i in range(2, max(len(lista),5))]
+            self._view._btn_calcola_percorso.disabled = True
+            self._view._btn_calcola_percorso.bgcolor = "pink"
         self._view.update_page()
 
 

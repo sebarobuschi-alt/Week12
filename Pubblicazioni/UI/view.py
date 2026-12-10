@@ -15,7 +15,8 @@ class View:
         self._page.controls.append(
             ft.Text("Pubblicazioni scientifiche", color="pink", size=24)
         )
-
+        self._dd_lun = ft.Dropdown(label="Lunghezza", width=350, disabled = True)
+        self._btn_calcola_percorso = ft.ElevatedButton(text = "Calcola percorso", on_click = self._controller.handleCalcolaPercorso,color = "grey", width = 210)
         self._btnCreateGraph = ft.ElevatedButton(
             text="Crea grafo",
             on_click=self._controller.handleCreateGraph,
@@ -34,6 +35,13 @@ class View:
         self._page.controls.append(
             ft.Row(
                 [self._btnCreateGraph, self._txtAuthorId, self._btnConnectedComponent],
+                alignment=ft.MainAxisAlignment.CENTER,
+                wrap=True,
+            )
+        )
+        self._page.controls.append(
+            ft.Row(
+                [self._btn_calcola_percorso,self._dd_lun],
                 alignment=ft.MainAxisAlignment.CENTER,
                 wrap=True,
             )
